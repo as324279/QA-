@@ -30,11 +30,17 @@ qa-automation-portfolio/
 - 새로운 사이트를 테스트할 때마다 사이트 이름의 폴더를 새로 만들고, 그 안에 기능별 테스트 파일을 추가합니다.
 - 가상환경(`venv`)과 `__pycache__`는 `.gitignore`로 제외합니다.
 
-## 📋 포함된 테스트 시나리오
+## 📋 테스트 케이스
 
-| 사이트 | TC ID | 테스트 시나리오 | 예상 결과 |
-| --- | --- | --- | --- |
-| saucedemo | TC_001 | 로그인 (정상 계정) | 로그인 성공 후 상품 목록 페이지로 이동 |
+TC_001. 로그인 (정상 계정)
+Precondition: saucedemo.com 접속 가능, 유효한 테스트 계정 보유
+Test Data: username=standard_user, password=secret_sauce
+Priority: High
+
+TC_002. 장바구니 담기
+Precondition: 로그인 완료 상태, 상품 목록 페이지에 있음
+Test Data: 담을 상품명 (예: Sauce Labs Backpack)
+Priority: High
 
 ## 🚀 실행 방법
 
