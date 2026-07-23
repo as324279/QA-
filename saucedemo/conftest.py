@@ -4,8 +4,8 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-USERNAME = "standard_user"
-PASSWORD = "secret_sauce"
+ID = "standard_user"
+PW = "secret_sauce"
 
 
 @pytest.fixture
@@ -27,20 +27,26 @@ def driver():
     # (혹은 호출해도) 브라우저 창은 계속 열려있음. 창을 유지하고 싶어서 quit()은 생략.
 
 
-@pytest.fixture
-def logged_in_driver(driver):
-    """이미 로그인까지 완료된 상태의 driver가 필요한 테스트(카트, 로그아웃 등)용 fixture"""
+def login(driver, username, password):
     wait = WebDriverWait(driver, 10)
-
     driver.get("https://www.saucedemo.com/")
 
-    username_input = wait.until(EC.presence_of_element_located((By.ID, "user-name")))
-    password_input = driver.find_element(By.ID, "password")
+    ID_input = wait.until(EC.presence_of_element_located((By.ID, "user-name")))
+    PW_input = driver.find_element(By.ID, "password")
 
-    username_input.send_keys(USERNAME)
-    password_input.send_keys(PASSWORD)
+    ID_input.send_keys(username)
+    PW_input.send_keys(password)
     driver.find_element(By.ID, "login-button").click()
 
-    wait.until(EC.url_contains("inventory.html"))
-
     return driver
+
+
+@pytest.fixture
+def logged_in_driver(driver):
+    """standard_user로 로그인 완료된 driver (카트, 로그아웃 테스트용)"""
+    wait = WebDriverWait(driver, 10)
+    login(driver, ID, PW)
+    wait.until(EC.url_contains("inventory.html"))
+    return driver
+
+
