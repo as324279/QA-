@@ -2,8 +2,8 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-USERNAME = "standard_user"
-PASSWORD = "secret_sauce"
+ID = "standard_user"
+PW = "secret_sauce"
 
 
 def test_login(driver):
@@ -14,11 +14,11 @@ def test_login(driver):
     driver.get("https://www.saucedemo.com/")
 
     # 2. 아이디/비번 입력창 대기 후 입력
-    username_input = wait.until(EC.presence_of_element_located((By.ID, "user-name")))
-    password_input = driver.find_element(By.ID, "password")
+    ID_input = wait.until(EC.presence_of_element_located((By.ID, "user-name")))
+    PW_input = driver.find_element(By.ID, "password")
 
-    username_input.send_keys(USERNAME)
-    password_input.send_keys(PASSWORD)
+    ID_input.send_keys(ID)
+    PW_input.send_keys(PW)
 
     # 3. 로그인 버튼 클릭
     driver.find_element(By.ID, "login-button").click()
